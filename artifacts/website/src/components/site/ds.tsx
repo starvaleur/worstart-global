@@ -7,7 +7,7 @@ export function Button({ variant = 'primary', icon = true, className = '', child
 }
 
 export function Badge({ tone = 'neutral', children }: { tone?: 'neutral' | 'accent' | 'warn' | 'ok' | 'danger'; children: ReactNode }) {
-  const t = { neutral: 'border-[hsl(var(--border))] text-[hsl(var(--muted-foreground))]', accent: 'border-[hsl(var(--accent))] text-[hsl(var(--accent-ink))]', warn: 'border-amber-600/60 text-amber-800', ok: 'border-emerald-600/60 text-emerald-800', danger: 'border-[hsl(var(--destructive))] text-[hsl(var(--destructive))]' }[tone];
+  const t = { neutral: 'border-[hsl(var(--border))] text-[hsl(var(--muted-foreground))]', accent: 'border-[#172C3B] text-[#172C3B] bg-[#172C3B]/5', warn: 'border-amber-600/60 text-amber-800', ok: 'border-emerald-600/60 text-emerald-800', danger: 'border-[hsl(var(--destructive))] text-[hsl(var(--destructive))]' }[tone];
   return <span className={`inline-flex items-center border px-2 py-1 font-mono-ui text-[0.55rem] uppercase tracking-[.12em] ${t}`}>{children}</span>;
 }
 
@@ -38,8 +38,8 @@ export function Timeline({ steps, current = -1 }: { steps: { title: string; body
 export function DataTable<T>({ columns, rows, empty }: { columns: { key: string; label: string; render: (r: T) => ReactNode }[]; rows: T[]; empty: ReactNode }) {
   if (!rows.length) return <>{empty}</>;
   return (
-    <div className="table-scroll border border-[hsl(var(--border))]"><table className="w-full min-w-[560px] text-left text-sm">
-      <thead><tr>{columns.map((c) => <th key={c.key} className="field-label border-b border-[hsl(var(--border))] p-3">{c.label}</th>)}</tr></thead>
+    <div className="table-scroll card-ds overflow-hidden"><table className="w-full min-w-[560px] text-left text-sm">
+      <thead><tr>{columns.map((c) => <th key={c.key} scope="col" className="border-b border-[hsl(var(--border))] bg-white p-3 text-base font-semibold text-[hsl(var(--foreground))]">{c.label}</th>)}</tr></thead>
       <tbody>{rows.map((r, i) => <tr key={i} className="border-b border-[hsl(var(--border))] last:border-0">{columns.map((c) => <td key={c.key} className="p-3">{c.render(r)}</td>)}</tr>)}</tbody>
     </table></div>
   );

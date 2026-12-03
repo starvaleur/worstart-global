@@ -15,8 +15,8 @@ const Notice = () => <p className="mt-6 border-l-2 border-[hsl(var(--accent))] p
 export function Visa() {
   const [dest, setDest] = useState(''); const [type, setType] = useState(''); const [, nav] = useLocation();
   return (
-    <Layout><div className="page-shell container-wide">
-      <SectionHeader eyebrow="Visa services" title="Visa assistance, prepared properly." body="Choose a destination and visa type to see a general document checklist, then request assistance." />
+    <Layout title="Visa & Appointments | WORSTART GLOBAL"><div className="page-shell container-wide">
+      <SectionHeader eyebrow="Visa & appointments" title="Visa assistance, prepared properly." body="Choose a destination and visa type to see a general document checklist, then request assistance." />
       <Notice />
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_1fr]">
         <div>
@@ -29,6 +29,11 @@ export function Visa() {
           <Button className="mt-6" disabled={!dest || !type} onClick={() => nav(`/visa/request?dest=${encodeURIComponent(dest)}&type=${encodeURIComponent(type)}`)} data-testid="button-visa-continue">Request assistance</Button>
         </Card>
       </div>
+    <section id="appointments" className="mt-24 scroll-mt-28 max-w-3xl" aria-labelledby="appt-title">
+        <h2 id="appt-title">Request <em>appointment</em> assistance</h2>
+        <p className="mt-4">Appointment availability must be confirmed. No slots are shown because we have no official appointment integration.</p>
+        <div className="mt-8"><RequestForm kind="appointment_request" title="appointment assistance" preset={{ dest: '', type: '' }} /></div>
+      </section>
     </div></Layout>
   );
 }

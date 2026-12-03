@@ -14,7 +14,7 @@ const destinations: Dest[] = [
 
 export default function Shop() {
   return (
-    <Layout><div className="page-shell container-wide">
+    <Layout title="Stores | WORSTART GLOBAL"><div className="page-shell container-wide">
       <p className="eyebrow">Store directory</p>
       <h1 className="mt-5 max-w-4xl font-display text-5xl font-bold leading-[.95] tracking-[-.05em] md:text-8xl">Three stores.<br /><span className="text-[hsl(var(--accent))]">One route.</span></h1>
       <p className="mt-8 max-w-xl text-base leading-7 text-[hsl(var(--muted-foreground))]">WORSTART GLOBAL is organised into three commerce destinations. One is open today; the other two are in preparation and handled by request.</p>
@@ -42,7 +42,7 @@ export default function Shop() {
           );
         })}
       </div>
-      <p className="mt-10 max-w-2xl text-sm leading-6 text-[hsl(var(--muted-foreground))]">Shipping goods or vehicles internationally? That is a separate service: <Link href="/#contact" className="text-[hsl(var(--accent))] underline">start a logistics enquiry</Link>.</p>
+      <p className="mt-10 max-w-2xl text-sm leading-6 text-[hsl(var(--muted-foreground))]">Shipping goods or vehicles internationally? That is a separate service: <Link href="/contact" className="text-[hsl(var(--accent))] underline">start a logistics enquiry</Link>.</p>
     </div></Layout>
   );
 }
