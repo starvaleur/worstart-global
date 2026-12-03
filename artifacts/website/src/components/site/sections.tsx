@@ -4,6 +4,7 @@ import {
   ShieldCheck, ShoppingCart, Store, Truck, Warehouse, Ship, Landmark, CalendarClock, Check,
 } from 'lucide-react';
 import { openEnquiry } from '@/lib/config';
+import { company } from '@/lib/company';
 import { StoreLink } from '@/components/site/store-link';
 import { Photo, hasPhoto } from '@/components/site/media';
 import type { PhotoKey } from '@/content/images';
@@ -339,32 +340,70 @@ const features: { id: string; photo: PhotoKey; title: string; body: string; poin
   { id: 'fulfillment', photo: 'warehouse', title: 'Fulfillment and customs support.', body: 'Receiving, storage, picking, packing and dispatch, with documentation coordination alongside. WORSTART is not a government authority and does not grant customs approvals.', points: ['Warehousing and inventory handling', 'Packing, dispatch and returns coordination', 'Documentation coordination', 'Warehouse locations confirmed per engagement'], cta: 'Ask about fulfillment', service: 'Fulfillment & warehousing', more: '/services#logistics' },
 ];
 
+const slotIcon: Record<string, typeof Ship> = { freight: Ship, 'import-export': Boxes, vehicles: Car, fulfillment: Warehouse };
+
 export function ServiceFeatures() {
   return (
     <div id="capabilities">
       {features.map((f, i) => {
         const photo = hasPhoto(f.photo);
-        const flip = i % 2 === 1;
+        const Icon = slotIcon[f.id];
+        const imageLeft = i % 2 === 0;
         return (
-          <section key={f.id} id={f.id} aria-labelledby={`f-${f.id}`} className={`py-20 md:py-28 ${i % 2 === 0 ? 'bg-white' : 'bg-[hsl(var(--primary))]'}`}>
-            <div className="container-wide grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-              {photo && <Photo id={f.photo} className={`aspect-[4/3] lg:col-span-6 ${flip ? 'lg:order-first' : 'lg:order-last'}`} />}
-              <div className={photo ? 'lg:col-span-6' : 'lg:col-span-7'}>
-                <p className="eyebrow">{String(i + 1).padStart(2, '0')}</p>
-                <h2 id={`f-${f.id}`} className="mt-4 max-w-xl text-4xl font-bold leading-[1.05] tracking-[-.025em] md:text-5xl">{f.title}</h2>
-                <p className="mt-5 max-w-xl text-lg leading-8">{f.body}</p>
-                {!photo && null}
-                <ul className="mt-6 max-w-xl space-y-2 text-base">{f.points.map((pt) => <li key={pt} className="flex gap-3"><span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[hsl(var(--accent))]" />{pt}</li>)}</ul>
+          <section key={f.id} id={f.id} aria-labelledby={`f-${f.id}`} className="py-14 md:py-20">
+            <div className="container-wide grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
+              <div className={imageLeft ? '' : 'lg:order-last'}>
+                {photo ? <Photo id={f.photo} className="aspect-[4/3]" /> : <div className="image-slot aspect-[4/3]" aria-hidden><Icon className="h-20 w-20" strokeWidth={1} /></div>}
+              </div>
+              <div>
+                <h2 id={`f-${f.id}`} className="max-w-xl">{f.title}</h2>
+                <p className="mt-5 max-w-xl text-lg">{f.body}</p>
+                <ul className="mt-6 max-w-xl space-y-2">{f.points.map((pt) => <li key={pt} className="flex gap-3"><Check className="mt-1.5 h-4 w-4 shrink-0 text-[hsl(var(--foreground))]" />{pt}</li>)}</ul>
                 <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                  <button type="button" className="button-primary" onClick={() => openEnquiry({ service: f.service })}>{f.cta} <ArrowUpRight className="h-4 w-4" /></button>
+                  <button type="button" className="button-primary inline-flex items-center gap-2 px-6 py-3" onClick={() => openEnquiry({ service: f.service })}>{f.cta}</button>
                   <a href={f.more} className="service-detail-toggle">Learn more</a>
                 </div>
               </div>
-              {!photo && <div className="hidden lg:col-span-5 lg:block" aria-hidden><span className="block select-none text-[9rem] font-extrabold leading-none text-[hsl(var(--border))]">{String(i + 1).padStart(2, '0')}</span></div>}
             </div>
           </section>
         );
       })}
     </div>
+  );
+}
+
+export function StoresTeaser() {
+  const rows: [string, string, string][] = [['General Store', 'Everyday essentials on Shopify. Open now.', '/store#general'], ['Auto', 'Cars, parts and vehicle sourcing. Coming soon.', '/store#auto'], ['Machinery', 'Industrial machinery and spare parts. Coming soon.', '/store#machinery']];
+  return (
+    <section id="store" className="py-14 md:py-20">
+      <div className="container-wide grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-4"><h2>Our stores</h2><p className="mt-4 text-lg">Three destinations, one team behind them.</p><a href="/store" className="button-secondary mt-7 inline-flex px-6 py-3" data-testid="link-store-directory">View all stores</a></div>
+        <ul className="lg:col-span-8 lg:col-start-6">
+          {rows.map(([t, d, h]) => <li key={t} className="border-b border-[hsl(var(--border))] first:border-t"><a href={h} className="group flex items-center justify-between gap-6 py-6"><span><span className="block text-2xl font-bold text-[hsl(var(--foreground))] md:text-3xl">{t}</span><span className="mt-1 block text-base">{d}</span></span><ArrowUpRight className="h-6 w-6 shrink-0 text-[hsl(var(--foreground))] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></a></li>)}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export function FinalCta() {
+  return (
+    <section className="py-16 md:py-24">
+      <div className="container-wide">
+        <div className="card-ds grid gap-10 p-8 md:p-14 lg:grid-cols-[1.3fr_1fr] lg:items-center">
+          <div>
+            <h2>Ready to move your cargo?</h2>
+            <p className="mt-4 max-w-xl text-lg">Tell us the route and what you are shipping. We reply by email with a proposal.</p>
+            <button type="button" className="button-primary mt-8 inline-flex px-7 py-3.5" onClick={() => openEnquiry()} data-testid="button-final-cta">Get a Quote</button>
+          </div>
+          <address className="space-y-1 text-base not-italic">
+            <p className="font-bold text-[hsl(var(--foreground))]">{company.name}</p>
+            {company.addressLines.map((l) => <p key={l}>{l}</p>)}
+            <p className="pt-2"><a href={`mailto:${company.email}`} className="underline">{company.email}</a></p>
+            <p><a href={company.phoneHref} className="underline">{company.phone}</a></p>
+          </address>
+        </div>
+      </div>
+    </section>
   );
 }

@@ -10,7 +10,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@formspree/react": "^3.0.0"
+    "@formspree/react": "^3.0.0",
+    "@supabase/supabase-js": "^2.119.2"
   },
   "devDependencies": {
     "@hookform/resolvers": "^3.10.0",
